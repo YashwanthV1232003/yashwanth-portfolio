@@ -1,53 +1,367 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Yashwanth Venkatesh, Master of Data Science graduate in Brisbane. LLM agents in production (payroll, critical incident response, tender pricing), machine learning on AWS SageMaker, and a product background." />
-    <meta name="theme-color" content="#080909" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
+    <script>
+      /* Set the theme before first paint: saved choice first, then the system setting. */
+      (function () {
+        var root = document.documentElement;
+        var saved = null;
+        try { saved = window.localStorage.getItem('yv-theme'); } catch (error) { saved = null; }
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (dark ? 'dark' : 'light');
+        root.setAttribute('data-theme', theme);
+        root.className = root.className.replace('no-js', 'js');
+        /* If script.js never arrives, fall back to the no-JS styles so nothing stays hidden. */
+        window.setTimeout(function () {
+          if (!window.__portfolioReady) root.className = root.className.replace('js', 'no-js');
+        }, 3000);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="interactive.css" />
     <title>Yashwanth Venkatesh | AI and data science, Brisbane</title>
   </head>
   <body>
-    <canvas id="systems-field" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#top">Skip to content</a>
     <div class="progress" aria-hidden="true"><span></span></div>
-    <header class="nav wrap"><a class="brand" href="#top">YV<span>/</span></a><nav><a href="#projects">Projects</a><a href="#impact">Impact</a><a href="#career">Career</a></nav><div class="nav-actions"><a class="nav-linkedin" href="https://www.linkedin.com/in/yashwanth-v-b55a1a214/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="nav-resume" href="assets/Yashwanth-Venkatesh-Resume.pdf?v=2026-12" target="_blank" rel="noreferrer">Download résumé ↗</a></div></header>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top">YV<span>/</span></a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#projects">Projects</a>
+          <a href="#impact">Impact</a>
+          <a href="#career">Career</a>
+        </nav>
+        <div class="header-actions">
+          <a class="header-link" href="https://www.linkedin.com/in/yashwanth-v-b55a1a214/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a class="header-link header-resume" href="assets/Yashwanth-Venkatesh-Resume.pdf?v=2026-12" target="_blank" rel="noreferrer">Download résumé ↗</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </header>
+
     <main id="top">
-      <section class="hero wrap">
-        <div class="hero-copy reveal"><p class="eyebrow">AI AND DATA SCIENCE · BRISBANE</p><h1>Production AI.<br /><span>Product sense.</span></h1><p>I build LLM agents and machine learning systems that businesses run on every day: payroll, critical incident response, tender pricing and risk scoring. From the first ambiguous brief through to a production system someone signs off on.</p><p style="margin-top:14px">Open to graduate and junior roles anywhere in Australia. Full work rights until December 2029.</p><div class="hero-actions"><a href="#projects" class="button">Explore my work <span>↓</span></a><a href="https://www.linkedin.com/in/yashwanth-v-b55a1a214/" target="_blank" rel="noreferrer" class="inline-link">LinkedIn ↗</a></div></div>
-        <div class="hero-profile reveal delay"><div class="profile-image"><img src="assets/yashwanth-venkatesh.jpg" alt="Yashwanth Venkatesh" /></div><div class="profile-meta"><span>YASHWANTH VENKATESH</span><span>AI · DATA · PRODUCT</span></div></div>
-        <div class="hero-ticker reveal"><span>LLM agents in production</span><i></i><span>ML on AWS SageMaker</span><i></i><span>Product strategy</span><i></i><span>Data &amp; analytics</span></div>
-        <div class="professional-links reveal"><a href="https://www.linkedin.com/in/yashwanth-v-b55a1a214/" target="_blank" rel="noreferrer"><span class="profile-icon">in</span><div><b>LinkedIn</b><small>Professional profile &amp; updates</small></div><strong>↗</strong></a><a href="assets/Yashwanth-Venkatesh-Resume.pdf?v=2026-12" target="_blank" rel="noreferrer"><span class="profile-icon">CV</span><div><b>Download résumé</b><small>Updated December 2026 · experience, education &amp; skills</small></div><strong>↗</strong></a></div>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <p class="status hero-in" style="--d: 0"><span class="status-mark" aria-hidden="true"></span>AI AND DATA SCIENCE · BRISBANE</p>
+
+          <div class="hero-main grid">
+            <h1 class="hero-title" id="hero-title">
+              <span class="line"><span class="line-inner" style="--d: 1">Production AI.</span></span><br />
+              <span class="line"><span class="line-inner accent-line" style="--d: 2">Product sense.</span></span>
+            </h1>
+
+            <div class="hero-copy">
+              <p class="lead hero-in" style="--d: 4">I build LLM agents and machine learning systems that businesses run on every day: payroll, critical incident response, tender pricing and risk scoring. From the first ambiguous brief through to a production system someone signs off on.</p>
+              <p class="availability hero-in" style="--d: 5">Open to graduate and junior roles anywhere in Australia. Full work rights until December 2029.</p>
+              <div class="hero-actions hero-in" style="--d: 6">
+                <a href="#projects" class="button">Explore my work <span>↓</span></a>
+                <a href="https://www.linkedin.com/in/yashwanth-v-b55a1a214/" target="_blank" rel="noreferrer" class="text-link">LinkedIn ↗</a>
+              </div>
+            </div>
+
+            <figure class="portrait hero-in" style="--d: 3">
+              <div class="portrait-frame"><img src="assets/yashwanth-venkatesh.jpg" alt="Yashwanth Venkatesh" width="1142" height="1600" /></div>
+              <figcaption><span>YASHWANTH VENKATESH</span> <span>AI · DATA · PRODUCT</span></figcaption>
+            </figure>
+          </div>
+
+          <ul class="capabilities hero-in" style="--d: 7">
+            <li>LLM agents in production</li>
+            <li>ML on AWS SageMaker</li>
+            <li>Product strategy</li>
+            <li>Data &amp; analytics</li>
+          </ul>
+
+          <ul class="link-list hero-in" style="--d: 8">
+            <li>
+              <a href="https://www.linkedin.com/in/yashwanth-v-b55a1a214/" target="_blank" rel="noreferrer">
+                <span class="link-key">in</span>
+                <b>LinkedIn</b>
+                <small>Professional profile &amp; updates</small>
+                <strong>↗</strong>
+              </a>
+            </li>
+            <li>
+              <a href="assets/Yashwanth-Venkatesh-Resume.pdf?v=2026-12" target="_blank" rel="noreferrer">
+                <span class="link-key">CV</span>
+                <b>Download résumé</b>
+                <small>Updated December 2026 · experience, education &amp; skills</small>
+                <strong>↗</strong>
+              </a>
+            </li>
+          </ul>
+        </div>
       </section>
 
-      <section class="statement wrap reveal"><p>“Pressure is a privilege” is how I approach hard work: if something matters enough to carry responsibility, it matters enough to build properly.</p><div><strong>3</strong><span>AI agents built<br />at Enigma</span><strong>1<sup>st</sup></strong><span>AI agent deployed to<br />production at Enigma</span></div></section>
-
-      <section class="testimonial reveal" id="proof"><div class="wrap"><div><p class="eyebrow">FROM THE CO-CEO · 27 MAY 2026</p><blockquote>“Brilliant. Well done Yash and Brooke on delivering our first AI Agent to the commercial market.”</blockquote><cite><b>Greg Gately</b><br />Co-CEO and Founder, Enigma Global Technologies</cite></div><figure><a href="assets/greg-gately-first-ai-agent.jpg" target="_blank" rel="noreferrer"><img src="assets/greg-gately-first-ai-agent.jpg" alt="Email from Greg Gately, Co-CEO and Founder of Enigma Global Technologies, congratulating Yash and Brooke on delivering the company's first AI agent to the commercial market, 27 May 2026" loading="lazy" /></a><figcaption>Open the email ↗</figcaption></figure></div></section>
-
-      <section class="projects" id="projects"><div class="wrap"><div class="section-head reveal"><p class="eyebrow">01 / PROJECTS &amp; RESEARCH</p><h2>Built to survive<br />the real world.</h2><p>Projects where design decisions, engineering depth, and measurable consequences all meet.</p></div>
-        <div class="project-grid">
-          <article class="project-card cima reveal"><div class="project-number">01 / FEATURED BUILD</div><div class="project-main"><div><p class="tag">AI · SAAS · CRITICAL INCIDENTS</p><h3>CIMA<br /><span>Crisis Shield</span></h3><p>An AI-powered, multi-tenant critical incident management platform for Australian workplaces. Guides incident commanders from SitRep to Incident Action Plan with voice, Teams, and evidence-backed exports.</p><span class="private-repo">Private production codebase</span></div><div class="diagram"><span>REPORT</span><i></i><span>AGENT</span><i></i><span>PLAN</span></div></div><div class="project-proof"><div><strong>16</strong><span>severity domains</span></div><div><strong>250+</strong><span>test-gated releases</span></div><div><strong>0</strong><span>downtime cutover</span></div></div><details><summary>Inside the build <span>+</span></summary><div class="detail-grid"><p><b>AI response engine.</b> A custom Bedrock AgentCore / Strands agent gathers facts, triages severity, authors analysis, and creates SitReps and IAPs.</p><p><b>Multi-tenant SaaS.</b> A control plane and isolated databases provide fail-closed tenant routing and automated onboarding.</p><p><b>Reliable operations.</b> Canary monitoring, synthetic E2E probes, CI/CD, and self-healing database credential rotation.</p></div></details></article>
-          <article class="project-card tender reveal"><div class="project-number">02 / FEATURED BUILD</div><div class="project-main"><div><p class="tag">FINANCIAL ENGINE · DOCUMENT AI</p><h3>Tender<br /><span>Pricing Platform</span></h3><p>An end-to-end pricing system for security guarding contracts: document upload to compliant Excel schedules and Word methodology deliverables.</p><span class="private-repo">Private production codebase</span></div><div class="diagram money"><span>INPUTS</span><i></i><span>RULES</span><i></i><span>PRICE</span></div></div><div class="project-proof"><div><strong>±$0.01</strong><span>financial accuracy</span></div><div><strong>10+</strong><span>AWS services</span></div><div><strong>4</strong><span>isolation layers</span></div></div><details><summary>Inside the build <span>+</span></summary><div class="detail-grid"><p><b>Cent-exact pricing.</b> Pure decimal math reproduces complex wage, award, on-cost, and margin calculations against a permanent regression suite.</p><p><b>Document intelligence.</b> Multi-file AI extraction with citations, cross-file reconciliation, caching, and deterministic guardrails.</p><p><b>Reproducibility.</b> Effective-dated rate data and frozen calculation snapshots allow bids to be repriced identically.</p></div></details></article>
-          <article class="project-card payroll reveal"><div class="project-number">03 / PRODUCTION AGENT</div><p class="tag">AI AGENT · FINANCE OPS · HUMAN-IN-THE-LOOP</p><h3>Payroll agent, Jibble to Xero.</h3><p>Monitors clock-in and clock-out for every employee, builds the pay run in Xero and releases payslips only after a manager approves. The agent does the work; a person still signs it off.</p><span class="private-repo">Private production codebase</span><div class="flow-mark" aria-hidden="true"><span>JIBBLE</span><i></i><span>XERO</span><i></i><span>APPROVE</span></div></article>
-          <article class="project-card risk reveal"><div class="project-number">04 / MACHINE LEARNING</div><p class="tag">CLASSIFICATION · AWS SAGEMAKER · UQ INDUSTRY CAPSTONE</p><h3>Incident risk classifier, live on SageMaker.</h3><p>Scores production incident reports and escalates high-risk cases. TF-IDF text features, SMOTE for a 36:1 class imbalance, six models compared under temporal validation, and an inference handler that rebuilds features from raw JSON on every request.</p><div class="metric-mark" aria-hidden="true">P(HIGH)<br /><b>&gt; 0.25 escalates</b></div></article>
-          <article class="project-card ieee reveal"><div class="project-number">05 / PUBLISHED RESEARCH</div><p class="tag">COMPUTER VISION · IEEE</p><h3>Plant disease detection through transfer learning.</h3><p>Ensemble techniques for earlier, more accurate disease classification in precision agriculture.</p><a href="https://ieeexplore.ieee.org/document/10698982" target="_blank" rel="noreferrer">Read the IEEE paper <span>↗</span></a><div class="publication-mark">IEEE<br /><b>2024</b></div></article>
-          <article class="project-card face reveal"><div class="project-number">06 / COMPUTER VISION</div><p class="tag">AUTOMATION · PYTHON</p><h3>Face recognition attendance system.</h3><p>Automated student detection and attendance recording designed to remove repetitive manual administration.</p><a href="https://github.com/YashwanthV1232003" target="_blank" rel="noreferrer">Explore GitHub <span>↗</span></a><div class="face-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div></article>
-        </div></div>
+      <section class="statement">
+        <div class="wrap grid reveal">
+          <p class="statement-text">“Pressure is a privilege” is how I approach hard work: if something matters enough to carry responsibility, it matters enough to build properly.</p>
+          <div class="statement-stats">
+            <div class="stat"><strong>3</strong> <span>AI agents built<br />at Enigma</span></div>
+            <div class="stat"><strong>1<sup>st</sup></strong> <span>AI agent deployed to<br />production at Enigma</span></div>
+          </div>
+        </div>
       </section>
 
-      <section class="impact wrap" id="impact"><div class="section-head reveal"><p class="eyebrow">02 / PRODUCT IMPACT</p><h2>Outcomes that<br />moved the work.</h2><p>Before building production AI systems, I learned to make products earn their place in the market.</p></div><div class="impact-list"><article class="reveal"><span>WEALTHY / FINTECH</span><h3>Redesigned adoption around the behaviour behind the funnel.</h3><strong>12% → 33%</strong><p>Online portal adoption in four months through user research, analytics, funnel work, and UX improvements.</p><small>48% faster proposal creation · 66% fewer support tickets</small></article><article class="reveal"><span>5C NETWORK / HEALTHTECH</span><h3>Created a product loop that got frontline teams participating.</h3><strong>+150</strong><p>Additional case submissions after launching the Technician Reward Program and improving the surrounding workflow.</p><small>21% DAU conversion lift · Product &amp; data delivery</small></article></div></section>
+      <section class="testimonial band" id="proof">
+        <div class="wrap grid reveal">
+          <p class="eyebrow">FROM THE CO-CEO · 27 MAY 2026</p>
+          <div class="testimonial-body">
+            <blockquote>“Brilliant. Well done Yash and Brooke on delivering our first AI Agent to the commercial market.”</blockquote>
+            <cite><b>Greg Gately</b><br />Co-CEO and Founder, Enigma Global Technologies</cite>
+          </div>
+          <figure class="exhibit">
+            <a href="assets/greg-gately-first-ai-agent.jpg" target="_blank" rel="noreferrer">
+              <img src="assets/greg-gately-first-ai-agent.jpg" alt="Email from Greg Gately, Co-CEO and Founder of Enigma Global Technologies, congratulating Yash and Brooke on delivering the company's first AI agent to the commercial market, 27 May 2026" width="1100" height="938" loading="lazy" />
+              <span class="exhibit-caption">Open the email ↗</span>
+            </a>
+          </figure>
+        </div>
+      </section>
 
-      <section class="about" id="career"><div class="wrap about-grid"><div class="career reveal"><p class="eyebrow">03 / CAREER</p><h2>Experience</h2><article><time>2025 — 26</time><div><h3>Enigma Global Technologies</h3><p>AI and Data Science Intern</p><span>LLM agents for payroll, critical incident response and tender pricing; an ML risk classifier on AWS SageMaker; dashboards and client onboarding onto BiziOps. Delivered Enigma's first commercial AI agent (May 2026).</span></div></article><article><time>2024 — 25</time><div><h3>Wealthy</h3><p>Product Manager (internship)</p><span>Portal adoption 12% to 33% in four months, proposal creation 48% faster, support tickets down 66%.</span></div></article><article><time>2023 — 24</time><div><h3>5C Network</h3><p>Data Analyst → Product Manager (internships)</p><span>Teleradiology operations and product delivery: reward program, premium reports, client query and physician features, sales automation.</span></div></article></div>
-        <div class="education reveal"><p class="eyebrow">04 / EDUCATION</p><h2>Foundation</h2><article><time>2025 — 26</time><div><h3>The University of Queensland</h3><p>Master of Data Science</p><span>GPA 6/7, three distinctions. Industry capstone with Enigma (the incident risk classifier above). Completed November 2026. Full Australian work rights until December 2029.</span></div></article><article><time>2020 — 24</time><div><h3>REVA University</h3><p>B.Tech, Computer Science and Systems Engineering</p><span>CGPA 9.23/10. IEEE-published computer vision research; Vice-President of the technical and cultural forum.</span></div></article><a href="assets/Yashwanth-Venkatesh-Resume.pdf?v=2026-12" target="_blank" rel="noreferrer" class="education-link">Download full résumé ↗</a></div></div></section>
+      <section class="section projects" id="projects">
+        <div class="wrap">
+          <header class="section-head grid reveal">
+            <p class="eyebrow"><span class="index">01</span> / PROJECTS &amp; RESEARCH</p>
+            <h2>Built to survive<br />the real world.</h2>
+            <p class="section-lead">Projects where design decisions, engineering depth, and measurable consequences all meet.</p>
+          </header>
 
-      <section class="contact" id="contact"><div class="wrap reveal"><p class="eyebrow">05 / CONTACT</p><h2>Let’s build something<br />that <span>matters.</span></h2><a class="email" href="mailto:yash.venkatesh123@gmail.com">yash.venkatesh123@gmail.com <span>↗</span></a><div class="contact-links"><span>Brisbane, Australia</span><a href="https://github.com/YashwanthV1232003" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/yashwanth-v-b55a1a214/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="assets/Yashwanth-Venkatesh-Resume.pdf?v=2026-12" target="_blank" rel="noreferrer">Résumé ↗</a></div></div></section>
+          <div class="project-list">
+            <article class="project project-featured grid reveal">
+              <div class="project-meta">
+                <p class="project-number"><span class="index">01</span> / FEATURED BUILD</p>
+                <p class="tag"><span>AI ·</span> <span>SAAS ·</span> <span>CRITICAL INCIDENTS</span></p>
+              </div>
+              <div class="project-body">
+                <h3>CIMA<br /><span>Crisis Shield</span></h3>
+                <p>An AI-powered, multi-tenant critical incident management platform for Australian workplaces. Guides incident commanders from SitRep to Incident Action Plan with voice, Teams, and evidence-backed exports.</p>
+                <span class="private-repo">Private production codebase</span>
+              </div>
+              <div class="project-aside">
+                <div class="pipeline"><span>REPORT</span><i></i><span>AGENT</span><i></i><span>PLAN</span></div>
+                <ul class="metrics">
+                  <li><strong>16</strong> <span>severity domains</span></li>
+                  <li><strong>250+</strong> <span>test-gated releases</span></li>
+                  <li><strong>0</strong> <span>downtime cutover</span></li>
+                </ul>
+              </div>
+              <details class="build">
+                <summary>Inside the build <span>+</span></summary>
+                <div class="detail-grid">
+                  <p><b>AI response engine.</b> A custom Bedrock AgentCore / Strands agent gathers facts, triages severity, authors analysis, and creates SitReps and IAPs.</p>
+                  <p><b>Multi-tenant SaaS.</b> A control plane and isolated databases provide fail-closed tenant routing and automated onboarding.</p>
+                  <p><b>Reliable operations.</b> Canary monitoring, synthetic E2E probes, CI/CD, and self-healing database credential rotation.</p>
+                </div>
+              </details>
+            </article>
+
+            <article class="project project-featured grid reveal">
+              <div class="project-meta">
+                <p class="project-number"><span class="index">02</span> / FEATURED BUILD</p>
+                <p class="tag"><span>FINANCIAL ENGINE ·</span> <span>DOCUMENT AI</span></p>
+              </div>
+              <div class="project-body">
+                <h3>Tender<br /><span>Pricing Platform</span></h3>
+                <p>An end-to-end pricing system for security guarding contracts: document upload to compliant Excel schedules and Word methodology deliverables.</p>
+                <span class="private-repo">Private production codebase</span>
+              </div>
+              <div class="project-aside">
+                <div class="pipeline"><span>INPUTS</span><i></i><span>RULES</span><i></i><span>PRICE</span></div>
+                <ul class="metrics">
+                  <li><strong>±$0.01</strong> <span>financial accuracy</span></li>
+                  <li><strong>10+</strong> <span>AWS services</span></li>
+                  <li><strong>4</strong> <span>isolation layers</span></li>
+                </ul>
+              </div>
+              <details class="build">
+                <summary>Inside the build <span>+</span></summary>
+                <div class="detail-grid">
+                  <p><b>Cent-exact pricing.</b> Pure decimal math reproduces complex wage, award, on-cost, and margin calculations against a permanent regression suite.</p>
+                  <p><b>Document intelligence.</b> Multi-file AI extraction with citations, cross-file reconciliation, caching, and deterministic guardrails.</p>
+                  <p><b>Reproducibility.</b> Effective-dated rate data and frozen calculation snapshots allow bids to be repriced identically.</p>
+                </div>
+              </details>
+            </article>
+
+            <article class="project grid reveal">
+              <div class="project-meta">
+                <p class="project-number"><span class="index">03</span> / PRODUCTION AGENT</p>
+                <p class="tag"><span>AI AGENT ·</span> <span>FINANCE OPS ·</span> <span>HUMAN-IN-THE-LOOP</span></p>
+              </div>
+              <div class="project-body">
+                <h3>Payroll agent, Jibble to Xero.</h3>
+                <p>Monitors clock-in and clock-out for every employee, builds the pay run in Xero and releases payslips only after a manager approves. The agent does the work; a person still signs it off.</p>
+                <span class="private-repo">Private production codebase</span>
+              </div>
+              <div class="project-aside">
+                <div class="pipeline" aria-hidden="true"><span>JIBBLE</span><i></i><span>XERO</span><i></i><span>APPROVE</span></div>
+              </div>
+            </article>
+
+            <article class="project grid reveal">
+              <div class="project-meta">
+                <p class="project-number"><span class="index">04</span> / MACHINE LEARNING</p>
+                <p class="tag"><span>CLASSIFICATION ·</span> <span>AWS SAGEMAKER ·</span> <span>UQ INDUSTRY CAPSTONE</span></p>
+              </div>
+              <div class="project-body">
+                <h3>Incident risk classifier, live on SageMaker.</h3>
+                <p>Scores production incident reports and escalates high-risk cases. TF-IDF text features, SMOTE for a 36:1 class imbalance, six models compared under temporal validation, and an inference handler that rebuilds features from raw JSON on every request.</p>
+              </div>
+              <div class="project-aside">
+                <div class="mark" aria-hidden="true">P(HIGH)<br /><b>&gt; 0.25 escalates</b></div>
+              </div>
+            </article>
+
+            <article class="project grid reveal">
+              <div class="project-meta">
+                <p class="project-number"><span class="index">05</span> / PUBLISHED RESEARCH</p>
+                <p class="tag"><span>COMPUTER VISION ·</span> <span>IEEE</span></p>
+              </div>
+              <div class="project-body">
+                <h3>Plant disease detection through transfer learning.</h3>
+                <p>Ensemble techniques for earlier, more accurate disease classification in precision agriculture.</p>
+                <a class="text-link" href="https://ieeexplore.ieee.org/document/10698982" target="_blank" rel="noreferrer">Read the IEEE paper <span>↗</span></a>
+              </div>
+              <div class="project-aside">
+                <div class="mark">IEEE<br /><b>2024</b></div>
+              </div>
+            </article>
+
+            <article class="project grid reveal">
+              <div class="project-meta">
+                <p class="project-number"><span class="index">06</span> / COMPUTER VISION</p>
+                <p class="tag"><span>AUTOMATION ·</span> <span>PYTHON</span></p>
+              </div>
+              <div class="project-body">
+                <h3>Face recognition attendance system.</h3>
+                <p>Automated student detection and attendance recording designed to remove repetitive manual administration.</p>
+                <a class="text-link" href="https://github.com/YashwanthV1232003" target="_blank" rel="noreferrer">Explore GitHub <span>↗</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section impact" id="impact">
+        <div class="wrap">
+          <header class="section-head grid reveal">
+            <p class="eyebrow"><span class="index">02</span> / PRODUCT IMPACT</p>
+            <h2>Outcomes that<br />moved the work.</h2>
+            <p class="section-lead">Before building production AI systems, I learned to make products earn their place in the market.</p>
+          </header>
+
+          <div class="impact-list">
+            <article class="impact-item grid reveal">
+              <span class="impact-org">WEALTHY / FINTECH</span>
+              <h3>Redesigned adoption around the behaviour behind the funnel.</h3>
+              <strong class="impact-figure">12% → 33%</strong>
+              <p>Online portal adoption in four months through user research, analytics, funnel work, and UX improvements.</p>
+              <small>48% faster proposal creation · 66% fewer support tickets</small>
+            </article>
+            <article class="impact-item grid reveal">
+              <span class="impact-org">5C NETWORK / HEALTHTECH</span>
+              <h3>Created a product loop that got frontline teams participating.</h3>
+              <strong class="impact-figure">+150</strong>
+              <p>Additional case submissions after launching the Technician Reward Program and improving the surrounding workflow.</p>
+              <small>21% DAU conversion lift · Product &amp; data delivery</small>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about" id="career">
+        <div class="wrap">
+          <div class="cv grid reveal">
+            <header class="cv-head">
+              <p class="eyebrow"><span class="index">03</span> / CAREER</p>
+              <h2>Experience</h2>
+            </header>
+            <div class="cv-list">
+              <article class="cv-item">
+                <p class="cv-when">2025 — 26</p>
+                <div class="cv-what">
+                  <h3>Enigma Global Technologies</h3>
+                  <p class="cv-role">AI and Data Science Intern</p>
+                </div>
+                <span class="cv-note">LLM agents for payroll, critical incident response and tender pricing; an ML risk classifier on AWS SageMaker; dashboards and client onboarding onto BiziOps. Delivered Enigma's first commercial AI agent (May 2026).</span>
+              </article>
+              <article class="cv-item">
+                <p class="cv-when">2024 — 25</p>
+                <div class="cv-what">
+                  <h3>Wealthy</h3>
+                  <p class="cv-role">Product Manager (internship)</p>
+                </div>
+                <span class="cv-note">Portal adoption 12% to 33% in four months, proposal creation 48% faster, support tickets down 66%.</span>
+              </article>
+              <article class="cv-item">
+                <p class="cv-when">2023 — 24</p>
+                <div class="cv-what">
+                  <h3>5C Network</h3>
+                  <p class="cv-role">Data Analyst → Product Manager (internships)</p>
+                </div>
+                <span class="cv-note">Teleradiology operations and product delivery: reward program, premium reports, client query and physician features, sales automation.</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="cv grid reveal">
+            <header class="cv-head">
+              <p class="eyebrow"><span class="index">04</span> / EDUCATION</p>
+              <h2>Foundation</h2>
+            </header>
+            <div class="cv-list">
+              <article class="cv-item">
+                <p class="cv-when">2025 — 26</p>
+                <div class="cv-what">
+                  <h3>The University of Queensland</h3>
+                  <p class="cv-role">Master of Data Science</p>
+                </div>
+                <span class="cv-note">GPA 6/7, three distinctions. Industry capstone with Enigma (the incident risk classifier above). Completed November 2026. Full Australian work rights until December 2029.</span>
+              </article>
+              <article class="cv-item">
+                <p class="cv-when">2020 — 24</p>
+                <div class="cv-what">
+                  <h3>REVA University</h3>
+                  <p class="cv-role">B.Tech, Computer Science and Systems Engineering</p>
+                </div>
+                <span class="cv-note">CGPA 9.23/10. IEEE-published computer vision research; Vice-President of the technical and cultural forum.</span>
+              </article>
+              <div class="cv-more"><a href="assets/Yashwanth-Venkatesh-Resume.pdf?v=2026-12" target="_blank" rel="noreferrer" class="text-link">Download full résumé ↗</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="wrap reveal">
+          <p class="eyebrow"><span class="index">05</span> / CONTACT</p>
+          <h2>Let’s build something <br />that <span>matters.</span></h2>
+          <a class="email" href="mailto:yash.venkatesh123@gmail.com">yash.venkatesh123@gmail.com <span>↗</span></a>
+          <div class="contact-links">
+            <span>Brisbane, Australia</span>
+            <a href="https://github.com/YashwanthV1232003" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/yashwanth-v-b55a1a214/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="assets/Yashwanth-Venkatesh-Resume.pdf?v=2026-12" target="_blank" rel="noreferrer">Résumé ↗</a>
+          </div>
+        </div>
+      </section>
     </main>
-    <footer class="wrap"><span>© 2026 Yashwanth Venkatesh</span><span>AI AND DATA SCIENCE</span></footer>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner"><span>© 2026 Yashwanth Venkatesh</span> <span>AI AND DATA SCIENCE</span></div>
+    </footer>
     <script src="script.js"></script>
   </body>
 </html>
