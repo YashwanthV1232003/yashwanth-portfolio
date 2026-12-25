@@ -62,24 +62,6 @@
   --band-rule: #37352f;
 }
 
-/* Without JavaScript there is no data-theme attribute, so follow the system. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --paper: #111110;
-    --paper-deep: #1b1a18;
-    --ink: #ece8de;
-    --muted: #a39e92;
-    --rule: #2b2a26;
-    --rule-strong: #57544b;
-    --accent-text: #ea6540;
-    --band-bg: #1a1917;
-    --band-ink: #ece8de;
-    --band-muted: #a39e92;
-    --band-rule: #37352f;
-  }
-}
-
 /* ---------- Base ---------- */
 *,
 *::before,
@@ -392,9 +374,6 @@ blockquote,
   filter: grayscale(1) contrast(1.06);
 }
 :root[data-theme="dark"] .portrait-frame img { filter: grayscale(1) contrast(1.06) brightness(0.9); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .portrait-frame img { filter: grayscale(1) contrast(1.06) brightness(0.9); }
-}
 .portrait figcaption {
   display: flex;
   justify-content: space-between;

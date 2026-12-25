@@ -5,16 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Yashwanth Venkatesh, Master of Data Science graduate in Brisbane. LLM agents in production (payroll, critical incident response, tender pricing), machine learning on AWS SageMaker, and a product background." />
     <meta name="theme-color" content="#f4f1ea" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <script>
-      /* Set the theme before first paint: saved choice first, then the system setting. */
+      /* Set the theme before first paint: light, unless the visitor chose dark with the switch. */
       (function () {
         var root = document.documentElement;
         var saved = null;
         try { saved = window.localStorage.getItem('yv-theme'); } catch (error) { saved = null; }
-        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = saved === 'light' || saved === 'dark' ? saved : (dark ? 'dark' : 'light');
+        var theme = saved === 'dark' ? 'dark' : 'light';
         root.setAttribute('data-theme', theme);
         root.className = root.className.replace('no-js', 'js');
         /* If script.js never arrives, fall back to the no-JS styles so nothing stays hidden. */

@@ -10,17 +10,7 @@
   /* ---------- Theme toggle ---------- */
   const toggle = document.querySelector('.theme-toggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
   let animationTimer = 0;
-
-  const readSaved = () => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      return saved === 'light' || saved === 'dark' ? saved : null;
-    } catch (error) {
-      return null;
-    }
-  };
 
   const applyTheme = (theme, animate) => {
     if (animate && !reducedMotion.matches) {
@@ -45,12 +35,6 @@
       try { window.localStorage.setItem(STORAGE_KEY, next); } catch (error) { /* private mode */ }
     });
   }
-
-  // Follow the system setting until the visitor has made a choice of their own.
-  const onSystemChange = (event) => {
-    if (!readSaved()) applyTheme(event.matches ? 'dark' : 'light', true);
-  };
-  if (systemDark.addEventListener) systemDark.addEventListener('change', onSystemChange);
 
   /* ---------- Scroll progress ---------- */
   const progress = document.querySelector('.progress span');
