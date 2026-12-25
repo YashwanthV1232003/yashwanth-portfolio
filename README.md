@@ -1,6 +1,8 @@
-# Yashwanth Venkatesh Portfolio
+# Yashwanth Venkatesh: portfolio
 
-A static, deploy-ready personal portfolio. No build step or dependencies are required.
+Source for my portfolio site: https://yashwanthv1232003.github.io/yashwanth-portfolio/
+
+Plain HTML, CSS and JavaScript. No build step.
 
 ## Run locally
 
@@ -9,7 +11,3 @@ npm start
 ```
 
 Then open `http://localhost:4173`.
-
-## Publish
-
-Upload this folder as a static website to ChatGPT Site, Vercel, Netlify, or GitHub Pages. The homepage is `index.html`.
